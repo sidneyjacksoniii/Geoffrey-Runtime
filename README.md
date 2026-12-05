@@ -25,7 +25,7 @@ flowchart LR
   S --> M["Apple Music on the same iPhone"]
 ```
 
-**Try it:** Install [Radio V1](https://www.icloud.com/shortcuts/01bfeb4689154f6ba46801bf8eab8194) and [Jack Danielles Radio](https://www.icloud.com/shortcuts/f1b423b41e624e9d89fb290ad94674b7). Keep the station shortcut’s name, then open Radio and choose **Play → This Device → Jack Danielles Radio**. Apple Music access may be required. The local path does not require a Geoffrey Runtime login, Jackson-West, a hub, or a separate speaker.
+**Try it:** Install [Radio V1](https://www.icloud.com/shortcuts/01bfeb4689154f6ba46801bf8eab8194) and [Jack Danielles Radio](https://www.icloud.com/shortcuts/f1b423b41e624e9d89fb290ad94674b7). Keep the station shortcut’s name, then open Radio and choose **Play → Jack Danielles Radio → This Device**. Apple Music access may be required. The local path does not require a Geoffrey Runtime login, Jackson-West, a hub, or a separate speaker.
 
 **Why separate the shortcuts?** A compatible station can be added without rewriting playback in the launcher. A station needs an installed shortcut whose name matches the launcher’s station entry; a menu entry alone doesn’t install a station. Future playback on a separately configured device is a different path: Geoffrey Runtime can integrate with Jackson-West for authorized routing to a registered executor. Installing Radio V1 grants no remote access. Multi-device and speaker routing are not part of the public V1 release.
 
