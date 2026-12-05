@@ -14,6 +14,23 @@ Geoffrey Runtime is the customer-facing software project by **Sidney Jackson III
 
 ## Start with the shipped work
 
+### Radio V1 — local playback with thin station shortcuts
+
+Radio V1 runs on the listener’s iPhone. The Radio shortcut handles station selection. When the listener chooses **This Device**, it launches the installed station shortcut, which plays its Apple Music playlist, and then stops the Radio shortcut before it enters the remote request path. The public Jack Danielles Radio station shortcut has one action: Play Music.
+
+```mermaid
+flowchart LR
+  R["Radio V1: choose a station"] --> T["This Device"]
+  T --> S["Installed station shortcut"]
+  S --> M["Apple Music on the same iPhone"]
+```
+
+**Try it:** Install [Radio V1](https://www.icloud.com/shortcuts/01bfeb4689154f6ba46801bf8eab8194) and [Jack Danielles Radio](https://www.icloud.com/shortcuts/f1b423b41e624e9d89fb290ad94674b7). Keep the station shortcut’s name, then open Radio and choose **Play → This Device → Jack Danielles Radio**. Apple Music access may be required. The local path does not require a Geoffrey Runtime login, Jackson-West, a hub, or a separate speaker.
+
+**Why separate the shortcuts?** A compatible station can be added without rewriting playback in the launcher. A station needs an installed shortcut whose name matches the launcher’s station entry; a menu entry alone doesn’t install a station. Future playback on a separately configured device is a different path: Geoffrey Runtime can integrate with Jackson-West for authorized routing to a registered executor. Installing Radio V1 grants no remote access. Multi-device and speaker routing are not part of the public V1 release.
+
+**Verified scope:** A fresh install played locally on a second iPhone without Jackson-West. That check does not establish playback for every station, device, or account.
+
 ### Estelle’s Kitchen — deployed systems-integration case study
 
 [Estelle’s Kitchen](docs/estelles-kitchen/README.md) is a live household meal-planning and grocery workflow connecting a published web experience to Apple Shortcuts and Apple Reminders.
@@ -120,7 +137,7 @@ Failure states, retry behavior, permissions, known limitations, and unsupported 
 ## Selected capabilities
 
 - **Estelle’s Kitchen:** published meals, recipe browsing, today's ingredient review, fixed-list Apple Shortcuts → Reminders handoff
-- **Radio:** local-first station/output control architecture
+- **Radio V1:** [local iPhone playback with thin station shortcuts](#radio-v1--local-playback-with-thin-station-shortcuts)
 - **Runtime request model:** request IDs, validation, policy checks, execution, receipts/status
 - **Home automation concepts:** scenes, announcements, device coordination, state and runtime locks
 - **Vehicle-control concepts:** bounded Tesla control flows and simulated public demos
@@ -163,7 +180,7 @@ Geoffrey Runtime is an actively developed personal-automation product and archit
 
 The public site and cloud projection are separate from the Mac control plane and from optional AI reasoning. Website availability does not prove that a household command can execute, and a Mac-offline execution test has not been completed.
 
-The repository deliberately avoids claiming scale, uptime, compatibility, or enterprise readiness that has not been measured. Current Radio installer status and product availability are documented on the live site rather than implied by architecture documentation.
+The repository deliberately avoids claiming scale, uptime, compatibility, or enterprise readiness that has not been measured. The Radio V1 section above documents the public local installer. Configured Radio features have separate availability and are not implied by the V1 download.
 
 ---
 
