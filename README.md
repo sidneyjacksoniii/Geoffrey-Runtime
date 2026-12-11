@@ -14,7 +14,7 @@ Geoffrey Runtime is the customer-facing software project by **Sidney Jackson III
 
 ## Start with the shipped work
 
-### Radio V1 — local playback with thin station shortcuts
+### Radio V1 — retired launcher, historical case study
 
 Radio V1 runs on the listener’s iPhone. The Radio shortcut handles station selection. When the listener chooses **This Device**, it launches the installed station shortcut, which plays its Apple Music playlist, and then stops the Radio shortcut before it enters the remote request path. The public Jack Danielles Radio station shortcut has one action: Play Music.
 
@@ -25,7 +25,7 @@ flowchart LR
   S --> M["Apple Music on the same iPhone"]
 ```
 
-**Try it:** Install [Radio V1](https://www.icloud.com/shortcuts/01bfeb4689154f6ba46801bf8eab8194) and [Jack Danielles Radio](https://www.icloud.com/shortcuts/f1b423b41e624e9d89fb290ad94674b7). Keep the station shortcut’s name, then open Radio and choose **Play → Jack Danielles Radio → This Device**. Apple Music access may be required. The local path does not require a Geoffrey Runtime login, Jackson-West, a hub, or a separate speaker.
+**Availability:** The Radio V1 launcher is no longer offered here for new installs. [Jack Danielles Radio](https://www.icloud.com/shortcuts/f1b423b41e624e9d89fb290ad94674b7) remains available separately. Apple Music access may be required.
 
 **Why separate the shortcuts?** A compatible station can be added without rewriting playback in the launcher. A station needs an installed shortcut whose name matches the launcher’s station entry; a menu entry alone doesn’t install a station. Future playback on a separately configured device is a different path: Geoffrey Runtime can integrate with Jackson-West for authorized routing to a registered executor. Installing Radio V1 grants no remote access. Multi-device and speaker routing are not part of the public V1 release.
 
@@ -137,7 +137,7 @@ Failure states, retry behavior, permissions, known limitations, and unsupported 
 ## Selected capabilities
 
 - **Estelle’s Kitchen:** published meals, recipe browsing, today's ingredient review, fixed-list Apple Shortcuts → Reminders handoff
-- **Radio V1:** [local iPhone playback with thin station shortcuts](#radio-v1--local-playback-with-thin-station-shortcuts)
+- **Radio V1:** [historical local playback case study](#radio-v1--retired-launcher-historical-case-study)
 - **Runtime request model:** request IDs, validation, policy checks, execution, receipts/status
 - **Home automation concepts:** scenes, announcements, device coordination, state and runtime locks
 - **Vehicle-control concepts:** bounded Tesla control flows and simulated public demos
