@@ -165,6 +165,14 @@ For a safe public example of the governed execution contract, see:
 
 **[examples/public-execution-trace.md](examples/public-execution-trace.md)** — a synthetic request → validation → policy → execution → receipt trace with fictitious identifiers and no private endpoints, credentials, household identifiers, or internal policy rules.
 
+### Public front door, private execution
+
+The website can accept a request without giving it authority to control a device. In the V2 design, the Mac initiates the connection to collect queued work; the website does not need to initiate a connection to the Mac. Deterministic policy decides whether a request can be sent to a registered executor. Unmatched requests go to review; AI does not execute them. A wake signal and an execution receipt are different things.
+
+**Synthetic example:** A demo button asks for the state of a fictitious lamp. “Queued” means the request was accepted for processing, not that the lamp was read. If the executor returns no matching receipt, the outcome remains unknown. A read-only receipt can report the observed state; it cannot prove the system changed it.
+
+This repository publishes selected documentation and demonstrations, not Jackson-West Core, live credentials, private endpoints, or household records.
+
 ---
 
 ## Current project status
@@ -175,7 +183,7 @@ Geoffrey Runtime is an actively developed personal-automation product and archit
 - **Installed legs, not a verified end-to-end gateway:** inbound and outbound customer-message components have been inspected independently, but no full gateway round trip or live multi-customer isolation result is established.
 - **Staged and disabled:** relay-gateway and phone-executor hardening candidates, plus a three-level AI fallback candidate. Their isolated test results are not production evidence.
 - **Isolated-tested, not deployed:** an extended weekday morning-rule window and a separate weekend Awake-triggered Morning Lights rule.
-- **Not active:** the separate V2 architecture remains isolated development; public documentation does not present it as the deployed runtime.
+- **V2, partial live evidence:** a test request reached the Mac through the hosted intake, and a test message started a read-only Shortcut on an unlocked phone. These were separate checks. They do not establish a verified device receipt, unattended locked-phone operation, a physical state change, or a production cutover.
 - **Planned or unresolved:** universal receiver-side enforcement, unique physical-device identity, live multi-household isolation proof, and a verified background AI wake.
 
 The public site and cloud projection are separate from the Mac control plane and from optional AI reasoning. Website availability does not prove that a household command can execute, and a Mac-offline execution test has not been completed.
